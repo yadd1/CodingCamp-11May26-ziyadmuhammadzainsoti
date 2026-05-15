@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense &amp; Budget Visualizer</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Expense &amp; Budget Visualizer</h1>
+      <button id="theme-toggle" type="button">
+    🌙 Dark Mode
+      </button>
+    </header>
+
+    <main>
+      <!-- Section 1: Balance Display -->
+      <section id="balance-section" aria-label="Total balance">
+        <p>Total Spent: <span id="balance-display">0.00</span></p>
+      </section>
+
+      <!-- Section 2: Input Form -->
+      <section id="form-section">
+        <form id="transaction-form" novalidate>
+          <div class="field-group">
+            <label for="item-name">Item Name</label>
+            <input
+              type="text"
+              id="item-name"
+              name="item-name"
+              maxlength="100"
+              autocomplete="off"
+              required
+            />
+            <span class="error-msg" id="item-name-error" role="alert" aria-live="polite"></span>
+          </div>
+          <div class="field-group">
+            <label for="amount">Amount</label>
+            <input
+              type="number"
+              id="amount"
+              name="amount"
+              min="0.01"
+              max="999999999.99"
+              step="0.01"
+              required
+            />
+            <span class="error-msg" id="amount-error" role="alert" aria-live="polite"></span>
+          </div>
+          <div class="field-group">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+              <option value="">-- Select category --</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Fun">Fun</option>
+            </select>
+            <span class="error-msg" id="category-error" role="alert" aria-live="polite"></span>
+          </div>
+          <button type="submit">Add Transaction</button>
+          <div
+            id="storage-error"
+            class="storage-error"
+            role="alert"
+            aria-live="assertive"
+            hidden
+          ></div>
+        </form>
+      </section>
+
+      <!-- Section 3: Transaction List -->
+      <section id="list-section" aria-label="Transaction list">
+        <div class="sort-container">
+  <label for="sort-transactions">Sort By:</label>
+
+  <select id="sort-transactions">
+    <option value="newest">Newest</option>
+    <option value="highest">Highest Amount</option>
+    <option value="category">Category</option>
+  </select>
+</div>
+        <ul id="transaction-list" aria-label="Transactions"></ul>
+        <p id="empty-state" aria-live="polite">No transactions recorded yet.</p>
+      </section>
+
+      <!-- Section 4: Pie Chart -->
+      <section id="chart-section" aria-label="Spending by category">
+        <canvas
+          id="spending-chart"
+          role="img"
+          aria-label="Pie chart of spending by category"
+        ></canvas>
+        <p id="chart-empty-state" aria-live="polite">No spending data available.</p>
+        <p id="chart-fallback" hidden>Chart could not be loaded. Please check your internet connection.</p>
+      </section>
+    </main>
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.umd.min.js"
+    ></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
